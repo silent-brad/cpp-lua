@@ -1,0 +1,10 @@
+*
+!.gitignore
+!README.md
+!CMakeLists.txt
+!flake.lock
+!flake.nix
+!main.cpp
+!run-lua.cpp
+!run-lua.h
+!script.lua
