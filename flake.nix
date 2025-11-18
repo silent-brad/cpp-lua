@@ -18,7 +18,14 @@
           buildInputs = with pkgs; [ gcc cmake ];
 
           buildPhase = ''
-            ${pkgs.cmake}/bin/cmake build .
+            # Extract and build Lua
+            tar -xzf ${pkgs.lua5_4.src}
+            cd lua-5.4.7
+            make generic
+            cd ..
+
+            # Build the project with pre-built Lua
+            ${pkgs.cmake}/bin/cmake -DLUA_INCLUDE_DIR=$PWD/lua-5.4.7/src -DLUA_LIBRARIES=$PWD/lua-5.4.7/src/liblua.a .
             make
           '';
 
